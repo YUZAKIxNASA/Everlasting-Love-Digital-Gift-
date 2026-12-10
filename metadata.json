@@ -1,0 +1,6 @@
+{
+  "name": "A Little Birthday Surprise",
+  "description": "A personalized interactive romantic birthday surprise experience with cartoon illustrations, secret-code unlock, interactive gift boxes, transparent PNG Polaroid gallery, tulip garden, custom music player, love letter, and virtual hug.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
