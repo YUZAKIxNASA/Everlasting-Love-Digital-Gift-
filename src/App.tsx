@@ -56,6 +56,32 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    const targetHash =
+      stage === 'welcome' ? '#welcome' : stage === 'lock' ? '#secret-lock' : `#${chapter}`;
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+    }
+  }, [stage, chapter]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'welcome') {
+        setStage('welcome');
+      } else if (hash === 'secret-lock') {
+        setStage('lock');
+      } else if (
+        stage === 'unlocked' &&
+        CHAPTERS.some((item) => item.id === hash)
+      ) {
+        setChapter(hash as ChapterId);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [stage]);
+
   const navigateChapter = (next: ChapterId) => {
     setChapter(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -41,6 +41,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
   return (
     <section
+      id="welcome"
       aria-labelledby="welcome-heading"
       className="mx-auto flex min-h-screen w-full max-w-[1160px] items-center justify-center px-6 py-8"
     >

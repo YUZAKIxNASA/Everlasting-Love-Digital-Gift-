@@ -49,7 +49,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
   };
 
   return (
-    <section aria-labelledby="gifts-heading" className="romantic-card rounded-[34px] p-12">
+    <section id="gifts" aria-labelledby="gifts-heading" className="romantic-card rounded-[30px] px-10 py-9">
       {/* Header */}
       <div className="flex items-end justify-between gap-8">
         <div>
@@ -62,11 +62,11 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
           </div>
           <h1
             id="gifts-heading"
-            className="font-handwritten mt-2 text-[56px] font-bold leading-[1.1] text-[#4A192C]"
+            className="font-handwritten mt-2 text-[48px] font-bold leading-[1.1] text-[#4A192C]"
           >
             {giftConfig.gifts.heading}
           </h1>
-          <p className="mt-3 max-w-[64ch] text-[16px] leading-relaxed text-[#744255]">
+          <p className="mt-2.5 max-w-[64ch] text-[15px] leading-relaxed text-[#744255]">
             {giftConfig.gifts.subtitle}
           </p>
         </div>
@@ -78,7 +78,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
               setOpenedIds([]);
               setActiveBoxId(null);
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#EDB8CE] bg-[#FFF8FB] px-4 py-2.5 text-sm font-medium text-[#7C4A5D] transition-colors hover:bg-[#FCE8F0] hover:text-[#4A192C] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#EDB8CE] bg-[#FFF8FB] px-4 py-2 text-sm font-medium text-[#7C4A5D] transition-colors hover:bg-[#FCE8F0] hover:text-[#4A192C] cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Re-wrap All Boxes</span>
@@ -87,7 +87,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
       </div>
 
       {/* Three Separate Interactive Gift Boxes */}
-      <div className="mt-10 grid grid-cols-3 gap-7">
+      <div className="mt-7 grid grid-cols-3 gap-6">
         {giftConfig.gifts.boxes.map((box) => {
           const isOpen = openedIds.includes(box.id);
           const isSelected = activeBoxId === box.id;
@@ -98,21 +98,21 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
               type="button"
               onClick={() => handleOpenBox(box)}
               aria-expanded={isSelected}
-              className={`group flex flex-col items-center rounded-[26px] border p-7 text-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8336F] cursor-pointer ${
+              className={`group flex flex-col items-center rounded-[24px] border px-6 py-5 text-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8336F] cursor-pointer ${
                 isSelected
                   ? 'border-[#D8336F] bg-[#FFF4F8] shadow-[0_14px_30px_-14px_rgba(216,51,111,0.28)]'
-                  : 'border-[#F4D0DF] bg-[#FFFDFB] hover:-translate-y-1.5 hover:border-[#E7A8C3] hover:bg-[#FFF6FA]'
+                  : 'border-[#F4D0DF] bg-[#FFFDFB] hover:-translate-y-1 hover:border-[#E7A8C3] hover:bg-[#FFF6FA]'
               }`}
             >
               <div className="transition-transform duration-300 group-hover:scale-105">
                 <CartoonGiftBoxSvg
                   styleVariant={box.ribbonStyle}
                   isOpen={isOpen}
-                  className="h-44 w-44"
+                  className="h-36 w-36"
                 />
               </div>
 
-              <div className="mt-2 flex items-center gap-2 text-xs font-medium text-[#9E6E80]">
+              <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-[#9E6E80]">
                 <span>Gift 0{box.boxNumber}</span>
                 <span aria-hidden="true">·</span>
                 <span className={isOpen ? 'font-semibold text-[#D8336F]' : ''}>
@@ -120,17 +120,17 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
                 </span>
               </div>
 
-              <h2 className="mt-2 text-xl font-semibold text-[#4A192C]">{box.label}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#7C4A5D]">{box.teaser}</p>
+              <h2 className="mt-1.5 text-lg font-semibold text-[#4A192C]">{box.label}</h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#7C4A5D]">{box.teaser}</p>
             </button>
           );
         })}
       </div>
 
       {/* Revealed Surprise Stage */}
-      <div className="mt-9" aria-live="polite">
+      <div className="mt-7" aria-live="polite">
         {!activeBox ? (
-          <div className="flex items-center justify-center gap-3 rounded-[24px] border border-dashed border-[#EABBD0] bg-[#FFF8FB] px-8 py-9 text-center text-[#7C4A5D]">
+          <div className="flex items-center justify-center gap-3 rounded-[22px] border border-dashed border-[#EABBD0] bg-[#FFF8FB] px-8 py-7 text-center text-[#7C4A5D]">
             <Gift className="h-5 w-5 text-[#D8336F]" />
             <span className="text-[15px]">
               Choose any of the three gift boxes above to pop open its lid and discover your
@@ -138,7 +138,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
             </span>
           </div>
         ) : (
-          <div className="rounded-[26px] border border-[#F2C9DA] bg-[#FFF8FB] p-9 transition-all duration-300">
+          <div className="rounded-[24px] border border-[#F2C9DA] bg-[#FFF8FB] p-7 transition-all duration-300">
             {/* Gift 1: Romantic Date Night Voucher + Cartoon Couple */}
             {activeBox.revealType === 'voucher' && activeBox.voucherDetails && (
               <div className="grid grid-cols-12 items-center gap-10">
@@ -326,7 +326,7 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
       </div>
 
       {/* Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}

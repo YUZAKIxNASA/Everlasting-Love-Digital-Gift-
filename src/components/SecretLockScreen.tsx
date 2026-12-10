@@ -133,6 +133,7 @@ export const SecretLockScreen: React.FC<SecretLockScreenProps> = ({
 
   return (
     <section
+      id="secret-lock"
       aria-labelledby="lock-heading"
       className="mx-auto flex min-h-screen w-full max-w-[1160px] items-center justify-center px-6 py-8"
     >

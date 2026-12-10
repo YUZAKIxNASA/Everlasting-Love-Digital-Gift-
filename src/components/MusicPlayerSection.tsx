@@ -159,7 +159,7 @@ export const MusicPlayerSection: React.FC<MusicPlayerSectionProps> = ({ onBack, 
   const progressPercent = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <section aria-labelledby="music-heading" className="romantic-card rounded-[34px] p-12">
+    <section id="music" aria-labelledby="music-heading" className="romantic-card rounded-[30px] px-10 py-9">
       {/* Hidden native HTML5 audio element (strictly user-initiated playback, never autoplay) */}
       <audio
         ref={audioRef}
@@ -187,18 +187,18 @@ export const MusicPlayerSection: React.FC<MusicPlayerSectionProps> = ({ onBack, 
           </div>
           <h1
             id="music-heading"
-            className="font-handwritten mt-2 text-[56px] font-bold leading-[1.1] text-[#4A192C]"
+            className="font-handwritten mt-2 text-[48px] font-bold leading-[1.1] text-[#4A192C]"
           >
             {giftConfig.music.heading}
           </h1>
-          <p className="mt-3 max-w-[66ch] text-[15px] leading-relaxed text-[#744255]">
+          <p className="mt-2.5 max-w-[66ch] text-[15px] leading-relaxed text-[#744255]">
             {giftConfig.music.subtitle}
           </p>
         </div>
       </div>
 
       {/* Main 2-Column Music Player + Playlist Layout */}
-      <div className="mt-9 grid grid-cols-12 items-stretch gap-8">
+      <div className="mt-7 grid grid-cols-12 items-stretch gap-7">
         {/* Left: Custom Romantic Vinyl Player */}
         <div className="col-span-7 flex flex-col justify-between rounded-[26px] border border-[#F3CEDE] bg-[#FFF8FB] p-8">
           <div className="flex items-center gap-7">
@@ -411,7 +411,7 @@ export const MusicPlayerSection: React.FC<MusicPlayerSectionProps> = ({ onBack, 
       </div>
 
       {/* Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}

@@ -50,10 +50,11 @@ export const VirtualHugSection: React.FC<VirtualHugSectionProps> = ({
 
   return (
     <section
+      id="hug"
       aria-labelledby="hug-heading"
-      className="romantic-card relative overflow-hidden rounded-[34px] p-12"
+      className="romantic-card relative overflow-hidden rounded-[30px] px-10 py-9"
     >
-      <div className="grid grid-cols-12 items-center gap-12">
+      <div className="grid grid-cols-12 items-center gap-10">
         {/* Left: Hugging Cartoon Illustration + Rising Hearts */}
         <div className="col-span-6">
           <div className="relative">
@@ -118,18 +119,18 @@ export const VirtualHugSection: React.FC<VirtualHugSectionProps> = ({
 
           <h1
             id="hug-heading"
-            className="font-handwritten mt-2 text-[58px] font-bold leading-[1.08] text-[#4A192C] [text-wrap:balance]"
+            className="font-handwritten mt-2 text-[52px] font-bold leading-[1.08] text-[#4A192C] [text-wrap:balance]"
           >
             {giftConfig.hug.heading}
           </h1>
 
-          <p className="mt-4 text-lg font-medium text-[#B84A73]">{giftConfig.hug.subtitle}</p>
+          <p className="mt-3 text-base font-medium text-[#B84A73]">{giftConfig.hug.subtitle}</p>
 
-          <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.78] text-[#744255]">
+          <p className="mt-4 max-w-[50ch] text-[15px] leading-[1.75] text-[#744255]">
             {giftConfig.hug.message}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-7">
             <button
               type="button"
               onClick={handleSendHug}
@@ -153,7 +154,7 @@ export const VirtualHugSection: React.FC<VirtualHugSectionProps> = ({
       </div>
 
       {/* Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}

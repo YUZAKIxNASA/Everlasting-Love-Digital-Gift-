@@ -55,8 +55,9 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
 
   return (
     <section
+      id="tulips"
       aria-labelledby="tulips-heading"
-      className="romantic-card relative overflow-hidden rounded-[34px] p-12"
+      className="romantic-card relative overflow-hidden rounded-[30px] px-10 py-9"
     >
       {/* Drifting Cartoon Tulip Petals */}
       <div
@@ -88,7 +89,7 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
       </div>
 
       {/* Main Content Split */}
-      <div className="relative z-10 grid grid-cols-12 items-center gap-12">
+      <div className="relative z-10 grid grid-cols-12 items-center gap-10">
         <div className="col-span-6">
           <div className="animate-gentle-sway">
             <IllustrationFrame
@@ -109,14 +110,14 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
 
           <h1
             id="tulips-heading"
-            className="font-handwritten mt-2 text-[56px] font-bold leading-[1.1] text-[#4A192C] [text-wrap:balance]"
+            className="font-handwritten mt-2 text-[48px] font-bold leading-[1.1] text-[#4A192C] [text-wrap:balance]"
           >
             {giftConfig.tulips.heading}
           </h1>
 
-          <p className="mt-4 text-lg font-medium text-[#B84A73]">{giftConfig.tulips.subtitle}</p>
+          <p className="mt-3 text-base font-medium text-[#B84A73]">{giftConfig.tulips.subtitle}</p>
 
-          <div className="mt-5 space-y-4 text-[16px] leading-[1.75] text-[#744255]">
+          <div className="mt-4 space-y-3.5 text-[15px] leading-[1.72] text-[#744255]">
             {giftConfig.tulips.messages.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
@@ -150,7 +151,7 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
       </div>
 
       {/* Interactive Blooming Tulip Meadow */}
-      <div className="relative z-10 mt-10 rounded-[24px] border border-[#F5D3E1] bg-gradient-to-b from-[#FFF8FB] to-[#FCEBF2] px-8 pt-6 pb-4">
+      <div className="relative z-10 mt-8 rounded-[22px] border border-[#F5D3E1] bg-gradient-to-b from-[#FFF8FB] to-[#FCEBF2] px-7 pt-5 pb-3">
         <div className="flex items-center justify-between text-xs text-[#8F5B6F]">
           <span>{giftConfig.tulips.gardenHint}</span>
           <span className="font-time font-medium text-[#B84A73]">
@@ -158,7 +159,7 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
           </span>
         </div>
 
-        <div className="mt-5 flex min-h-[126px] items-end justify-center gap-3 overflow-hidden">
+        <div className="mt-4 flex min-h-[118px] items-end justify-center gap-3 overflow-hidden">
           {gardenTulips.map((tulip) => (
             <div
               key={tulip.id}
@@ -172,7 +173,7 @@ export const TulipsSection: React.FC<TulipsSectionProps> = ({ onBack, onNext }) 
       </div>
 
       {/* Navigation Footer */}
-      <div className="relative z-10 mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="relative z-10 mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}

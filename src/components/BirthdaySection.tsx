@@ -46,8 +46,9 @@ export const BirthdaySection: React.FC<BirthdaySectionProps> = ({ onBack, onNext
 
   return (
     <section
+      id="birthday"
       aria-labelledby="birthday-heading"
-      className="romantic-card relative overflow-hidden rounded-[34px] p-12"
+      className="romantic-card relative overflow-hidden rounded-[30px] px-10 py-9"
     >
       {/* Celebratory Confetti Overlay */}
       <div
@@ -88,7 +89,7 @@ export const BirthdaySection: React.FC<BirthdaySectionProps> = ({ onBack, onNext
       </div>
 
       {/* Main 2-Column Celebration Split */}
-      <div className="relative z-10 grid grid-cols-12 items-center gap-12">
+      <div className="relative z-10 grid grid-cols-12 items-center gap-10">
         <div className="col-span-6">
           <div className="flex items-center gap-2 text-sm font-medium text-[#B84A73]">
             <span>{giftConfig.birthday.kicker}</span>
@@ -98,19 +99,19 @@ export const BirthdaySection: React.FC<BirthdaySectionProps> = ({ onBack, onNext
 
           <h1
             id="birthday-heading"
-            className="font-handwritten mt-3 text-[64px] font-bold leading-[1.08] text-[#4A192C] [text-wrap:balance]"
+            className="font-handwritten mt-2.5 text-[54px] font-bold leading-[1.08] text-[#4A192C] [text-wrap:balance]"
           >
             {giftConfig.birthday.heading} {giftConfig.recipientName}!
           </h1>
 
-          <p className="mt-4 text-lg font-medium text-[#B84A73]">{giftConfig.birthday.subtitle}</p>
+          <p className="mt-3 text-base font-medium text-[#B84A73]">{giftConfig.birthday.subtitle}</p>
 
-          <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.75] text-[#744255]">
+          <p className="mt-4 max-w-[50ch] text-[15px] leading-[1.72] text-[#744255]">
             {giftConfig.birthday.message}
           </p>
 
           {/* Interactive Make-a-Wish Candle Action */}
-          <div className="mt-8 rounded-[22px] border border-[#F5D3E1] bg-[#FFF8FB] p-6">
+          <div className="mt-6 rounded-[20px] border border-[#F5D3E1] bg-[#FFF8FB] p-5">
             <p className="text-sm font-medium text-[#4A192C]" aria-live="polite">
               {candlesBlown
                 ? giftConfig.birthday.candleBlownMessage
@@ -176,7 +177,7 @@ export const BirthdaySection: React.FC<BirthdaySectionProps> = ({ onBack, onNext
       </div>
 
       {/* Bottom Section Navigation */}
-      <div className="mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}

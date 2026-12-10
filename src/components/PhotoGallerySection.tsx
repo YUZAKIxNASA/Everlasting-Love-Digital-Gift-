@@ -49,7 +49,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
   };
 
   return (
-    <section aria-labelledby="gallery-heading" className="romantic-card rounded-[34px] p-12">
+    <section id="gallery" aria-labelledby="gallery-heading" className="romantic-card rounded-[30px] px-10 py-9">
       {/* Header Row */}
       <div className="flex items-end justify-between gap-8">
         <div>
@@ -60,11 +60,11 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
           </div>
           <h1
             id="gallery-heading"
-            className="font-handwritten mt-2 text-[56px] font-bold leading-[1.1] text-[#4A192C]"
+            className="font-handwritten mt-2 text-[48px] font-bold leading-[1.1] text-[#4A192C]"
           >
             {giftConfig.gallery.heading}
           </h1>
-          <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-[#744255]">
+          <p className="mt-2.5 max-w-[66ch] text-[15px] leading-relaxed text-[#744255]">
             {giftConfig.gallery.subtitle}
           </p>
         </div>
@@ -98,7 +98,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
       </div>
 
       {/* 3-Column Desktop Polaroid Wall */}
-      <div className="mt-11 grid grid-cols-3 gap-x-9 gap-y-11">
+      <div className="mt-9 grid grid-cols-3 gap-x-7 gap-y-9">
         {giftConfig.gallery.photos.map((photo) => {
           const previewSrc = customPreviews[photo.id];
           const displaySrc = previewSrc || photo.src;
@@ -195,7 +195,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
       </div>
 
       {/* Navigation Footer */}
-      <div className="mt-10 flex items-center justify-between border-t border-[#F8DCE7] pt-7">
+      <div className="mt-8 flex items-center justify-between border-t border-[#F8DCE7] pt-6">
         <button
           type="button"
           onClick={onBack}
