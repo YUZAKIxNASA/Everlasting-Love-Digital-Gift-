@@ -23,6 +23,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -31,13 +36,14 @@ jobs:
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies from bun.lock
+        run: bun install --frozen-lockfile
 
       - name: Build production bundle for GitHub Pages subpath
         env:
+          NODE_ENV: production
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: bun run build
 
       - name: Upload dist artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3

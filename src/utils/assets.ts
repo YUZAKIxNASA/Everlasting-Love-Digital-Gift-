@@ -6,7 +6,10 @@
  */
 export function assetUrl(relativePath: string): string {
   const cleaned = relativePath.replace(/^\/+/, '');
-  const base = import.meta.env.BASE_URL || './';
+  const base =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : './';
   if (base === './' || base === '') {
     return `./${cleaned}`;
   }

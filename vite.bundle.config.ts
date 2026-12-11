@@ -10,12 +10,10 @@ import { defineConfig } from 'vite';
  * server-side bundler or raw .tsx execution.
  */
 export default defineConfig({
+  mode: 'production',
   base: './',
   publicDir: false,
   plugins: [react(), tailwindcss()],
-  define: {
-    'process.env.NODE_ENV': JSON.stringify('production'),
-  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, '.'),

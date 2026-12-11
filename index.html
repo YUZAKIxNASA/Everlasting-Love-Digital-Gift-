@@ -25,52 +25,23 @@
     <link rel="stylesheet" href="./assets/bundle/site.css" />
   </head>
   <body class="bg-[#FFF5F8] text-[#4A192C] antialiased selection:bg-[#FBCFE0] selection:text-[#4A192C]">
-    <!-- Mandatory Semantic HTML5 Main Page Structure & Entry Point -->
-    <div id="root" data-app-shell="birthday-surprise">
-      <header class="border-b border-[#F5D6E3] bg-[#FFF8FB]">
-        <div class="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <a href="#welcome" class="font-handwritten text-2xl font-bold text-[#4A192C]">
-            A Little Birthday Surprise
-          </a>
-          <nav aria-label="Website sections" class="flex flex-wrap items-center gap-3 text-xs text-[#7C4A5D]">
-            <a href="#welcome">Welcome</a>
-            <a href="#secret-lock">Secret Lock</a>
-            <a href="#birthday">Birthday</a>
-            <a href="#gifts">Gifts</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#tulips">Tulips</a>
-            <a href="#music">Music</a>
-            <a href="#letter">Letter</a>
-            <a href="#hug">Virtual Hug</a>
-          </nav>
-        </div>
-      </header>
+    <!-- Mandatory HTML5 Main Entry Point & React Mount Root -->
+    <div id="root"></div>
 
-      <main class="mx-auto max-w-[980px] space-y-5 px-4 py-6">
-        <section id="welcome" class="romantic-card rounded-[24px] p-6">
+    <noscript>
+      <main class="mx-auto max-w-[680px] px-4 py-12 text-center">
+        <div class="romantic-card rounded-[24px] p-6">
           <h1 class="font-handwritten text-4xl font-bold text-[#4A192C]">
-            Hey there, birthday star — I made a little surprise just for you
+            A Little Birthday Surprise
           </h1>
-          <p class="mt-2.5 text-sm text-[#744255]">
-            Opening your interactive birthday gift experience...
+          <p class="mt-3 text-sm text-[#744255]">
+            Please enable JavaScript in your browser to open your interactive birthday gift experience.
           </p>
-        </section>
-        <section id="secret-lock" hidden aria-label="Secret Code Lock"></section>
-        <section id="birthday" hidden aria-label="Birthday Celebration"></section>
-        <section id="gifts" hidden aria-label="Interactive Gift Boxes"></section>
-        <section id="gallery" hidden aria-label="Personal Photo Gallery"></section>
-        <section id="tulips" hidden aria-label="Favorite Tulips and Flowers"></section>
-        <section id="music" hidden aria-label="Music Player and Playlist"></section>
-        <section id="letter" hidden aria-label="Interactive Love Letter"></section>
-        <section id="hug" hidden aria-label="Virtual Hug"></section>
+        </div>
       </main>
+    </noscript>
 
-      <footer class="mx-auto max-w-[980px] px-4 pb-6 text-xs text-[#9E6E80]">
-        Crafted with love · A Little Birthday Surprise
-      </footer>
-    </div>
-
-    <!-- Precompiled ES module bundle for zero-build GitHub Pages compatibility (swapped to /src/main.tsx in local dev) -->
+    <!-- Production ES module bundle for zero-build GitHub Pages branch deploy (swapped to /src/main.tsx by Vite in dev & Actions build) -->
     <script type="module" src="./assets/bundle/site.js"></script>
   </body>
 </html>
