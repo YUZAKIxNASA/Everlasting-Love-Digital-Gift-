@@ -1,13 +1,11 @@
 /**
- * Resolves static asset paths relative to Vite's configured `base` (`./`),
- * so images, transparent PNGs, and local audio files resolve identically on:
- *  - Local development (http://localhost:3000/)
- *  - Root domains (https://example.com/)
- *  - GitHub Pages project subpaths (https://<user>.github.io/<repo>/)
+ * Resolves static asset paths relative to the current HTML page (`./...`),
+ * working identically across:
+ *  - GitHub Pages branch deploy (https://<user>.github.io/ or /<repo>/)
+ *  - GitHub Actions Pages build (dist/)
+ *  - Local Vite dev server (http://localhost:3000/)
  */
 export function assetUrl(relativePath: string): string {
   const cleaned = relativePath.replace(/^\/+/, '');
-  const base = import.meta.env.BASE_URL || './';
-  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${cleaned}`;
+  return `./${cleaned}`;
 }

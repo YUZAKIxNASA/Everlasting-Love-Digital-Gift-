@@ -21,6 +21,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <!-- Compiled Tailwind + romantic theme stylesheet for direct static & GitHub Pages loading -->
+    <link rel="stylesheet" href="./assets/bundle/site.css" />
   </head>
   <body class="bg-[#FFF5F8] text-[#4A192C] antialiased selection:bg-[#FBCFE0] selection:text-[#4A192C]">
     <!-- Mandatory Semantic HTML5 Main Page Structure & Entry Point -->
@@ -50,7 +52,7 @@
             Hey there, birthday star — I made a little surprise just for you
           </h1>
           <p class="mt-2.5 text-sm text-[#744255]">
-            Loading your interactive birthday gift experience...
+            Opening your interactive birthday gift experience...
           </p>
         </section>
         <section id="secret-lock" hidden aria-label="Secret Code Lock"></section>
@@ -68,6 +70,7 @@
       </footer>
     </div>
 
-    <script type="module" src="./src/main.tsx"></script>
+    <!-- Precompiled ES module bundle for zero-build GitHub Pages compatibility (swapped to /src/main.tsx in local dev) -->
+    <script type="module" src="./assets/bundle/site.js"></script>
   </body>
 </html>
