@@ -60,7 +60,7 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[#B84A73]">
             <span>{giftConfig.gallery.kicker}</span>
             <span aria-hidden="true">·</span>
-            <span>Transparent PNG Ready</span>
+            <span>6 Treasured Moments</span>
           </div>
           <h1
             id="gallery-heading"
@@ -119,22 +119,32 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
                 className="pointer-events-none absolute -top-2.5 left-1/2 h-4 w-16 -translate-x-1/2 rotate-[-1.5deg] rounded-xs bg-[#FBD4E4]/80 border border-[#F2B7CF]/60"
               />
 
-              {/* Polaroid Transparent-PNG Frame Container */}
+              {/* Polaroid Photo Frame Container */}
               <div
-                className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#F6D7E5] p-3.5 ${
-                  showAlphaGrid ? 'png-transparency-grid' : 'bg-[#FFF6FA]'
+                onClick={() => setLightboxPhoto(photo)}
+                className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#F6D7E5] cursor-pointer ${
+                  showAlphaGrid || previewSrc || photo.isPlaceholder
+                    ? `p-3.5 ${showAlphaGrid ? 'png-transparency-grid' : 'bg-[#FFF6FA]'}`
+                    : 'bg-[#FFF6FA]'
                 }`}
               >
                 <img
                   src={displaySrc}
                   alt={photo.title}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                    showAlphaGrid || previewSrc || photo.isPlaceholder
+                      ? 'object-contain'
+                      : 'object-cover object-top'
+                  }`}
                 />
 
                 <button
                   type="button"
-                  onClick={() => setLightboxPhoto(photo)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxPhoto(photo);
+                  }}
                   aria-label={`Inspect ${photo.title} in full view`}
                   className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-[#F2C9DA] bg-white/95 text-[#7C4A5D] opacity-90 transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#FCE4EE] hover:text-[#4A192C] focus-visible:opacity-100 cursor-pointer"
                 >
@@ -146,20 +156,20 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
               <div className="mt-3 px-0.5">
                 <div className="flex items-center justify-between text-[11px] text-[#9E6E80]">
                   <span>Frame {photo.slotNumber}</span>
-                  <span>{previewSrc ? 'Local PNG' : photo.dateLabel}</span>
+                  <span>{previewSrc ? 'Custom Preview' : photo.dateLabel}</span>
                 </div>
                 <h2 className="font-handwritten mt-0.5 text-[22px] leading-tight text-[#4A192C]">
                   {photo.title}
                 </h2>
-                <p className="mt-0.5 text-[11.5px] text-[#8B566A]">{photo.caption}</p>
+                <p className="mt-0.5 text-[11.5px] leading-snug text-[#8B566A]">{photo.caption}</p>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#F9E3EC] pt-2.5">
                   <label className="inline-flex min-h-[32px] items-center gap-1.5 text-[11.5px] font-semibold text-[#C83269] transition-colors hover:text-[#9E1C4D] cursor-pointer">
                     <ImagePlus className="h-3.5 w-3.5" />
-                    <span>Preview PNG</span>
+                    <span>Swap Photo</span>
                     <input
                       type="file"
-                      accept="image/png,image/webp"
+                      accept="image/png,image/jpeg,image/webp"
                       onChange={(e) => handleFileChange(photo.id, e)}
                       className="hidden"
                     />
@@ -175,30 +185,19 @@ export const PhotoGallerySection: React.FC<PhotoGallerySectionProps> = ({ onBack
                       <span>Reset</span>
                     </button>
                   ) : (
-                    <span className="font-time text-[10.5px] text-[#AD7D8E]">
-                      photo-{photo.slotNumber}.png
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPhoto(photo)}
+                      className="inline-flex min-h-[32px] items-center text-[11px] font-medium text-[#9E6E80] hover:text-[#4A192C] cursor-pointer"
+                    >
+                      View Full
+                    </button>
                   )}
                 </div>
               </div>
             </article>
           );
         })}
-      </div>
-
-      {/* Helpful Asset Directory Note */}
-      <div className="mt-6 rounded-[16px] border border-[#F5D6E3] bg-[#FFF8FB] px-4 py-3 text-xs leading-relaxed text-[#744255]">
-        <span className="font-semibold text-[#4A192C]">Easy Photo Replacement:</span> Place your
-        transparent PNG files in{' '}
-        <span className="font-time break-all text-[11px] text-[#B84A73]">
-          public/assets/images/gallery/
-        </span>{' '}
-        (<span className="font-time text-[11px] text-[#B84A73]">photo-01.png</span> –{' '}
-        <span className="font-time text-[11px] text-[#B84A73]">photo-06.png</span>), or update{' '}
-        <span className="font-time break-all text-[11px] text-[#B84A73]">
-          src/config/giftConfig.ts
-        </span>
-        .
       </div>
 
       {/* Navigation Footer */}

@@ -195,15 +195,21 @@ export const GiftBoxesSection: React.FC<GiftBoxesSectionProps> = ({ onBack, onNe
                 <div className="flex flex-col items-center md:col-span-5">
                   <div className="w-full max-w-[240px] rounded-[18px] border border-[#F0C8D9] bg-white p-3 pb-4 shadow-[0_12px_24px_-12px_rgba(216,51,111,0.2)]">
                     <div
-                      className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] border border-[#F5D6E3] p-3 ${
-                        showAlphaGrid ? 'png-transparency-grid' : 'bg-[#FFF5F8]'
+                      className={`flex aspect-square w-full items-center justify-center overflow-hidden rounded-[12px] border border-[#F5D6E3] ${
+                        showAlphaGrid || customKeepsakeUrl
+                          ? `p-3 ${showAlphaGrid ? 'png-transparency-grid' : 'bg-[#FFF5F8]'}`
+                          : 'bg-[#FFF5F8]'
                       }`}
                     >
                       <img
                         src={customKeepsakeUrl || activeBox.keepsakePhoto.src}
                         alt={activeBox.keepsakePhoto.caption}
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-contain"
+                        className={`h-full w-full ${
+                          showAlphaGrid || customKeepsakeUrl
+                            ? 'object-contain'
+                            : 'object-cover object-top'
+                        }`}
                       />
                     </div>
                     <p className="font-handwritten mt-2.5 text-center text-xl text-[#4A192C]">
