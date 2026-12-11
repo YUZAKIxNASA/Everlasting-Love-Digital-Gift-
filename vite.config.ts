@@ -5,28 +5,32 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
+  const basePath = process.env.VITE_BASE_PATH || './';
   return {
-    base: './',
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
-      // During local Vite dev server (`npm run dev`), swap the precompiled
-      // static bundle tags in index.html for live `/src/main.tsx` HMR/reload.
-      // On GitHub Pages branch deploy (raw repo root), index.html loads the
-      // precompiled `./assets/bundle/site.css` and `./assets/bundle/site.js` directly!
+      // During Vite serve (`npm run dev`) and Vite build (`dist/`), swap the precompiled
+      // root-branch bundle tags in index.html for live `/src/main.tsx` so Vite compiles
+      // directly from source with the exact configured `base` path.
+      // When root index.html is served raw on GitHub Pages (branch deploy), the browser
+      // loads `./assets/bundle/site.css` and `./assets/bundle/site.js` directly.
       {
-        name: 'dev-live-entry-transform',
-        apply: 'serve',
-        transformIndexHtml(html: string): string {
-          return html
-            .replace(/\s*<link rel="stylesheet" href="\.\/assets\/bundle\/site\.css"\s*\/?>/g, '')
-            .replace(
-              /<script type="module" src="\.\/assets\/bundle\/site\.js"><\/script>/g,
-              '<script type="module" src="/src/main.tsx"></script>'
-            );
+        name: 'vite-source-entry-transform',
+        transformIndexHtml: {
+          order: 'pre',
+          handler(html: string): string {
+            return html
+              .replace(/\s*<link rel="stylesheet" href="\.\/assets\/bundle\/site\.css"\s*\/?>/g, '')
+              .replace(
+                /<script type="module" src="\.\/assets\/bundle\/site\.js"><\/script>/g,
+                '<script type="module" src="/src/main.tsx"></script>'
+              );
+          },
         },
       },
-      // Copies static assets, precompiled bundle, src/assets, and .nojekyll into dist/
+      // Copies static assets, precompiled bundle, src/assets, .nojekyll, and 404.html into dist/
       // so both GitHub Actions (dist/) and Cloud Run production builds serve identically.
       {
         name: 'copy-static-and-src-assets',
@@ -35,11 +39,15 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const rootAssets = path.resolve(__dirname, 'assets');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const rootAssets = path.resolve(import.meta.dirname, 'assets');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            const distIndex = path.join(distDir, 'index.html');
+            if (fs.existsSync(distIndex)) {
+              fs.copyFileSync(distIndex, path.join(distDir, '404.html'));
+            }
             if (fs.existsSync(rootAssets)) {
               fs.cpSync(rootAssets, path.join(distDir, 'assets'), {
                 recursive: true,
@@ -58,7 +66,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

@@ -11,11 +11,11 @@ interface WelcomeScreenProps {
 
 const NO_OFFSETS = [
   { x: 0, y: 0 },
-  { x: 24, y: -6 },
-  { x: 10, y: 22 },
-  { x: -8, y: 18 },
-  { x: 28, y: 16 },
-  { x: 14, y: -8 },
+  { x: 14, y: -5 },
+  { x: 6, y: 16 },
+  { x: -6, y: 14 },
+  { x: 16, y: 12 },
+  { x: 10, y: -6 },
 ];
 
 export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
@@ -43,7 +43,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       aria-labelledby="welcome-heading"
       className="mx-auto flex min-h-screen w-full max-w-[960px] items-center justify-center px-3 py-5 sm:px-5 sm:py-7"
     >
-      <div className="romantic-card relative w-full rounded-[24px] p-4 sm:rounded-[28px] sm:p-6 lg:px-8 lg:py-7">
+      <div className="romantic-card relative w-full overflow-hidden rounded-[24px] p-4 sm:rounded-[28px] sm:p-6 lg:px-8 lg:py-7">
         {/* Top subtle utility strip */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#F8DCE7] pb-3.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#8B566A]">

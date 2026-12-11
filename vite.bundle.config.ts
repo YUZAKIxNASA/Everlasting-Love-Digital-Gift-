@@ -18,15 +18,15 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, '.'),
+      '@': path.resolve(import.meta.dirname, '.'),
     },
   },
   build: {
     outDir: 'assets/bundle',
-    emptyOutDir: true,
+    emptyOutDir: false,
     cssCodeSplit: false,
     rollupOptions: {
-      input: path.resolve(__dirname, 'src/main.tsx'),
+      input: path.resolve(import.meta.dirname, 'src/main.tsx'),
       output: {
         format: 'es',
         entryFileNames: 'site.js',

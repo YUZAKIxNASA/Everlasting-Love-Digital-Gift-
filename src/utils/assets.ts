@@ -1,11 +1,15 @@
 /**
- * Resolves static asset paths relative to the current HTML page (`./...`),
- * working identically across:
- *  - GitHub Pages branch deploy (https://<user>.github.io/ or /<repo>/)
- *  - GitHub Actions Pages build (dist/)
- *  - Local Vite dev server (http://localhost:3000/)
+ * Resolves static asset paths cleanly across every hosting environment:
+ *  - GitHub Actions Pages subpath build (BASE_URL = '/Everlasting-Love-Digital-Gift-/')
+ *  - GitHub Pages branch deploy (BASE_URL = './' -> './assets/...')
+ *  - Local Vite dev server (BASE_URL = '/' -> '/assets/...')
  */
 export function assetUrl(relativePath: string): string {
   const cleaned = relativePath.replace(/^\/+/, '');
-  return `./${cleaned}`;
+  const base = import.meta.env.BASE_URL || './';
+  if (base === './' || base === '') {
+    return `./${cleaned}`;
+  }
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${cleaned}`;
 }

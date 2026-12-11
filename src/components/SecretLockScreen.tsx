@@ -34,6 +34,15 @@ export const SecretLockScreen: React.FC<SecretLockScreenProps> = ({
   // Detect whether full-stack Express verification is available (dev/Node) or static hosting (GitHub Pages)
   useEffect(() => {
     let active = true;
+    const isStaticGitHubPages =
+      typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+    if (isStaticGitHubPages) {
+      setServerMode(false);
+      return () => {
+        active = false;
+      };
+    }
+
     fetch('./api/lock-meta')
       .then((res) => {
         const contentType = res.headers.get('content-type') || '';
