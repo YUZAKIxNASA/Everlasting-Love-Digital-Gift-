@@ -60,7 +60,11 @@ export default function App() {
     const targetHash =
       stage === 'welcome' ? '#welcome' : stage === 'lock' ? '#secret-lock' : `#${chapter}`;
     if (window.location.hash !== targetHash) {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}${targetHash}`
+      );
     }
   }, [stage, chapter]);
 
@@ -71,10 +75,7 @@ export default function App() {
         setStage('welcome');
       } else if (hash === 'secret-lock') {
         setStage('lock');
-      } else if (
-        stage === 'unlocked' &&
-        CHAPTERS.some((item) => item.id === hash)
-      ) {
+      } else if (stage === 'unlocked' && CHAPTERS.some((item) => item.id === hash)) {
         setChapter(hash as ChapterId);
       }
     };
@@ -91,23 +92,23 @@ export default function App() {
     <div className="relative min-h-screen w-full text-[#4A192C]">
       <AmbientBackdrop />
 
-      {/* Unlocked Experience Header — Clean 3-Zone Top Bar Contract */}
+      {/* Unlocked Experience Header — Compact 3-Zone Top Bar (<= 56px height on mobile) */}
       {stage === 'unlocked' && (
         <header className="sticky top-0 z-30 border-b border-[#F5D6E3] bg-[#FFF8FB]/92 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-8 px-6 py-3.5">
+          <div className="mx-auto flex w-full max-w-[980px] items-center justify-between gap-4 px-4 py-2.5 sm:gap-6 sm:px-5">
             {/* Zone 1: Single-line Wordmark */}
             <button
               type="button"
               onClick={() => navigateChapter('birthday')}
-              className="font-handwritten text-[28px] font-bold leading-none text-[#4A192C] transition-colors hover:text-[#D8336F] whitespace-nowrap shrink-0 cursor-pointer"
+              className="font-handwritten truncate text-[22px] sm:text-[24px] font-bold leading-none text-[#4A192C] transition-colors hover:text-[#D8336F] whitespace-nowrap cursor-pointer"
             >
               {giftConfig.siteTitle}
             </button>
 
-            {/* Zone 2: 5 Concise Single-Line Text Nav Links */}
+            {/* Zone 2: 5 Concise Single-Line Text Nav Links (desktop) */}
             <nav
               aria-label="Primary surprise chapters"
-              className="flex items-center gap-7 text-sm font-medium text-[#7C4A5D]"
+              className="hidden md:flex items-center gap-5 text-[13px] font-medium text-[#7C4A5D]"
             >
               {HEADER_NAV_CHAPTERS.map((id) => {
                 const item = CHAPTERS.find((c) => c.id === id)!;
@@ -134,7 +135,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setQrModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#D8336F] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#BD235B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[#D8336F] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#BD235B] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <QrCode className="h-3.5 w-3.5" />
                 <span>QR Invite</span>
@@ -144,16 +145,16 @@ export default function App() {
         </header>
       )}
 
-      {/* Main Desktop Stage */}
+      {/* Main Responsive Stage */}
       <main className="relative z-10">
         <AnimatePresence mode="wait">
           {stage === 'welcome' && (
             <motion.div
               key="welcome-screen"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
               <WelcomeScreen
                 openedViaQr={openedViaQr}
@@ -166,10 +167,10 @@ export default function App() {
           {stage === 'lock' && (
             <motion.div
               key="lock-screen"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
               <SecretLockScreen
                 onBack={() => setStage('welcome')}
@@ -188,13 +189,13 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.28 }}
-              className="mx-auto w-full max-w-[1200px] px-6 pt-5 pb-12"
+              transition={{ duration: 0.25 }}
+              className="mx-auto w-full max-w-[980px] px-3 pt-3.5 pb-10 sm:px-5 sm:pt-4"
             >
-              {/* Whisper-thin Editorial 7-Chapter Trail (no double-navbar box) */}
+              {/* Compact Horizontally-Scrollable 7-Chapter Trail (accessible at 320px+ & desktop) */}
               <nav
                 aria-label="Full surprise journey steps"
-                className="mb-5 flex items-center justify-between px-2"
+                className="no-scrollbar mb-4 flex items-center justify-between gap-4 overflow-x-auto px-1 py-1"
               >
                 <div className="flex items-center gap-2 text-xs text-[#8B566A]">
                   {CHAPTERS.map((step, index) => {
@@ -204,13 +205,13 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigateChapter(step.id)}
-                          className={`inline-flex items-center gap-1.5 py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          className={`inline-flex min-h-[36px] items-center gap-1 py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             active
                               ? 'font-semibold text-[#D8336F] underline decoration-[#F4A6C4] decoration-2 underline-offset-4'
                               : 'hover:text-[#4A192C]'
                           }`}
                         >
-                          <span className="font-time opacity-75">{step.stepNumber}</span>
+                          <span className="font-time text-[11px] opacity-75">{step.stepNumber}</span>
                           <span>{step.shortLabel}</span>
                         </button>
                         {index < CHAPTERS.length - 1 && (
@@ -223,7 +224,7 @@ export default function App() {
                   })}
                 </div>
 
-                <span className="text-xs text-[#9E6E80] whitespace-nowrap shrink-0">
+                <span className="hidden sm:inline text-xs text-[#9E6E80] whitespace-nowrap shrink-0">
                   For {giftConfig.recipientName}
                 </span>
               </nav>
@@ -232,10 +233,10 @@ export default function App() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={chapter}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {chapter === 'birthday' && (
                     <BirthdaySection
@@ -290,22 +291,22 @@ export default function App() {
               </AnimatePresence>
 
               {/* Quiet Personal Footer */}
-              <footer className="mt-10 flex items-center justify-between px-2 text-xs text-[#9E6E80]">
+              <footer className="mt-6 flex flex-col gap-2 px-1 text-xs text-[#9E6E80] sm:flex-row sm:items-center sm:justify-between">
                 <span>
                   Crafted with love for {giftConfig.recipientName} · {giftConfig.senderName}
                 </span>
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-4">
                   <button
                     type="button"
                     onClick={() => setQrModalOpen(true)}
-                    className="hover:text-[#4A192C] hover:underline cursor-pointer"
+                    className="min-h-[36px] hover:text-[#4A192C] hover:underline cursor-pointer"
                   >
                     Share QR Card
                   </button>
                   <button
                     type="button"
                     onClick={() => setStage('lock')}
-                    className="hover:text-[#4A192C] hover:underline cursor-pointer"
+                    className="min-h-[36px] hover:text-[#4A192C] hover:underline cursor-pointer"
                   >
                     Return to Lock Screen
                   </button>

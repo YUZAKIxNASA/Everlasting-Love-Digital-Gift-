@@ -292,27 +292,26 @@ interface CartoonEnvelopeSvgProps {
 
 export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, label }) => {
   return (
-    <div className="relative mx-auto w-[460px] select-none" style={{ perspective: '1100px' }}>
-      {/* Soft shadow beneath envelope */}
-      <div className="mx-auto mt-4 h-[290px] w-[440px] relative">
+    <div className="relative mx-auto w-full max-w-[360px] select-none" style={{ perspective: '1000px' }}>
+      <div className="relative mx-auto mt-3 aspect-[440/290] w-full">
         {/* Back of Envelope */}
-        <div className="absolute inset-0 rounded-[24px] bg-[#FCE2EC] border-[2.5px] border-[#6D3B47] shadow-[0_22px_45px_-16px_rgba(216,51,111,0.24)]" />
+        <div className="absolute inset-0 rounded-[20px] bg-[#FCE2EC] border-[2.2px] border-[#6D3B47] shadow-[0_16px_34px_-14px_rgba(216,51,111,0.22)]" />
 
         {/* Peeking Letter Sheet inside */}
         <div
-          className="absolute left-6 right-6 rounded-[18px] bg-[#FFFDFB] border-[2px] border-[#E8BED0] px-7 py-6 text-center transition-all duration-700 ease-out"
+          className="absolute left-[6%] right-[6%] rounded-[14px] bg-[#FFFDFB] border-[1.8px] border-[#E8BED0] px-4 py-4 text-center transition-all duration-700 ease-out"
           style={{
-            top: isOpen ? '-44px' : '24px',
-            height: '220px',
+            top: isOpen ? '-14%' : '8%',
+            height: '74%',
             opacity: isOpen ? 1 : 0.85,
-            transform: isOpen ? 'translateY(-10px)' : 'translateY(0px)',
+            transform: isOpen ? 'translateY(-6px)' : 'translateY(0px)',
           }}
         >
-          <p className="font-handwritten text-3xl text-[#C83269]">My Birthday Letter</p>
-          <div className="mt-4 space-y-2.5 opacity-60">
-            <div className="mx-auto h-2 w-4/5 rounded-full bg-[#F4CADB]" />
-            <div className="mx-auto h-2 w-3/4 rounded-full bg-[#F4CADB]" />
-            <div className="mx-auto h-2 w-2/3 rounded-full bg-[#F4CADB]" />
+          <p className="font-handwritten text-xl sm:text-2xl text-[#C83269]">My Birthday Letter</p>
+          <div className="mt-3 space-y-2 opacity-60">
+            <div className="mx-auto h-1.5 w-4/5 rounded-full bg-[#F4CADB]" />
+            <div className="mx-auto h-1.5 w-3/4 rounded-full bg-[#F4CADB]" />
+            <div className="mx-auto h-1.5 w-2/3 rounded-full bg-[#F4CADB]" />
           </div>
         </div>
 
@@ -323,7 +322,6 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
           className="pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          {/* Left Side Triangle */}
           <path
             d="M3 16L205 150L3 274V16Z"
             fill="#FFF7FA"
@@ -331,7 +329,6 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          {/* Right Side Triangle */}
           <path
             d="M437 16L235 150L437 274V16Z"
             fill="#FFF7FA"
@@ -339,7 +336,6 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          {/* Bottom Pocket Fold */}
           <path
             d="M6 286C6 286 15 288 26 288H414C425 288 434 286 434 286L236 138C226 130 214 130 204 138L6 286Z"
             fill="#FFEAF2"
@@ -347,7 +343,6 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          {/* Tiny decorative hearts on bottom corners */}
           <path
             d="M44 258C44 258 36 253 36 248.4C36 246 38 244.4 40.1 244.4C41.7 244.4 43.1 245.4 44 246.9C44.9 245.4 46.3 244.4 47.9 244.4C50 244.4 52 246 52 248.4C52 253 44 258 44 258Z"
             fill="#F492B6"
@@ -359,8 +354,8 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
         </svg>
 
         {/* Bottom label text on envelope front */}
-        <div className="pointer-events-none absolute bottom-6 left-0 right-0 text-center">
-          <span className="font-handwritten text-2xl text-[#6D3B47]">{label}</span>
+        <div className="pointer-events-none absolute bottom-[7%] left-0 right-0 px-3 text-center">
+          <span className="font-handwritten text-lg sm:text-xl text-[#6D3B47]">{label}</span>
         </div>
 
         {/* Animated Top Flap with 3D rotation */}
@@ -372,7 +367,7 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
             zIndex: isOpen ? 1 : 20,
           }}
         >
-          <svg viewBox="0 0 440 175" fill="none" className="w-full h-auto" aria-hidden="true">
+          <svg viewBox="0 0 440 175" fill="none" className="h-auto w-full" aria-hidden="true">
             <path
               d="M8 6C12 3 18 2 24 2H416C422 2 428 3 432 6L236 154C226 161 214 161 204 154L8 6Z"
               fill="#FCD8E6"
@@ -383,16 +378,16 @@ export const CartoonEnvelopeSvg: React.FC<CartoonEnvelopeSvgProps> = ({ isOpen, 
           </svg>
         </div>
 
-        {/* Heart Wax Seal Button (hides smoothly as flap opens) */}
+        {/* Heart Wax Seal Button */}
         <div
-          className="pointer-events-none absolute left-1/2 top-[134px] z-30 -translate-x-1/2 -translate-y-1/2 transition-all duration-500"
+          className="pointer-events-none absolute left-1/2 top-[46%] z-30 transition-all duration-500"
           style={{
             opacity: isOpen ? 0 : 1,
             transform: isOpen ? 'translate(-50%, -50%) scale(0.5)' : 'translate(-50%, -50%) scale(1)',
           }}
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#E14A82] border-[2.5px] border-[#6D3B47] shadow-[0_8px_18px_rgba(216,51,111,0.35)]">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#E14A82] border-[2.2px] border-[#6D3B47] shadow-[0_8px_18px_rgba(216,51,111,0.35)]">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
               <path
                 d="M14 23.5C14 23.5 4.2 17.2 4.2 10.6C4.2 7.4 6.7 5 9.7 5C11.6 5 13.2 6 14 7.6C14.8 6 16.4 5 18.3 5C21.3 5 23.8 7.4 23.8 10.6C23.8 17.2 14 23.5 14 23.5Z"
                 fill="#FFF5F8"

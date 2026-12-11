@@ -24,13 +24,13 @@
   </head>
   <body class="bg-[#FFF5F8] text-[#4A192C] antialiased selection:bg-[#FBCFE0] selection:text-[#4A192C]">
     <!-- Mandatory Semantic HTML5 Main Page Structure & Entry Point -->
-    <div id="root" data-app-shell="birthday-surprise-desktop">
+    <div id="root" data-app-shell="birthday-surprise">
       <header class="border-b border-[#F5D6E3] bg-[#FFF8FB]">
-        <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-6 py-4">
-          <a href="#welcome" class="font-handwritten text-3xl font-bold text-[#4A192C]">
+        <div class="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <a href="#welcome" class="font-handwritten text-2xl font-bold text-[#4A192C]">
             A Little Birthday Surprise
           </a>
-          <nav aria-label="Website sections" class="flex items-center gap-6 text-sm text-[#7C4A5D]">
+          <nav aria-label="Website sections" class="flex flex-wrap items-center gap-3 text-xs text-[#7C4A5D]">
             <a href="#welcome">Welcome</a>
             <a href="#secret-lock">Secret Lock</a>
             <a href="#birthday">Birthday</a>
@@ -44,12 +44,12 @@
         </div>
       </header>
 
-      <main class="mx-auto max-w-[1160px] space-y-6 px-6 py-10">
-        <section id="welcome" class="romantic-card rounded-[32px] p-10">
-          <h1 class="font-handwritten text-5xl font-bold text-[#4A192C]">
+      <main class="mx-auto max-w-[980px] space-y-5 px-4 py-6">
+        <section id="welcome" class="romantic-card rounded-[24px] p-6">
+          <h1 class="font-handwritten text-4xl font-bold text-[#4A192C]">
             Hey there, birthday star — I made a little surprise just for you
           </h1>
-          <p class="mt-3 text-[#744255]">
+          <p class="mt-2.5 text-sm text-[#744255]">
             Loading your interactive birthday gift experience...
           </p>
         </section>
@@ -63,11 +63,11 @@
         <section id="hug" hidden aria-label="Virtual Hug"></section>
       </main>
 
-      <footer class="mx-auto max-w-[1200px] px-6 pb-8 text-xs text-[#9E6E80]">
+      <footer class="mx-auto max-w-[980px] px-4 pb-6 text-xs text-[#9E6E80]">
         Crafted with love · A Little Birthday Surprise
       </footer>
     </div>
 
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

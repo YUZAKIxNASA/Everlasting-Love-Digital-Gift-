@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assets';
+
 /**
  * ============================================================================
  * CENTRALIZED PERSONALIZATION CONFIGURATION
@@ -7,10 +9,13 @@
  * and virtual hug note across the entire experience.
  *
  * SECRET PASSCODE LOCATION:
- * To keep the secret code out of the browser bundle and visible UI, the
- * numeric secret code is configured in ONE server-side location:
- *   -> `src/config/secretCode.ts` (or via the `SECRET_PASSCODE` env variable)
- * and verified on the server through `POST /api/verify-code`.
+ * - Full-stack / Node server: configured in `src/config/secretCode.ts` (or via
+ *   the `SECRET_PASSCODE` environment variable) and verified server-side at
+ *   `POST /api/verify-code`.
+ * - Static hosting (GitHub Pages): because GitHub Pages serves static files
+ *   with no Node server, `SecretLockScreen` falls back to comparing the SHA-256
+ *   hash below (`staticPasscodeSha256`). Keep in mind that client-side hash
+ *   checks are for playful privacy, not high-security access control.
  */
 
 export interface GiftBoxItem {
@@ -30,6 +35,7 @@ export interface GiftBoxItem {
   };
   keepsakePhoto?: {
     src: string;
+    displayPath: string;
     caption: string;
     placeholderHint: string;
   };
@@ -40,6 +46,7 @@ export interface GalleryPhotoItem {
   id: string;
   slotNumber: string;
   src: string;
+  displayPath: string;
   title: string;
   caption: string;
   dateLabel: string;
@@ -54,6 +61,7 @@ export interface PlaylistTrack {
   durationHint: string;
   moodNote: string;
   audioSrc: string;
+  displayPath: string;
 }
 
 export const giftConfig = {
@@ -63,14 +71,14 @@ export const giftConfig = {
   senderName: 'Forever Yours',
   occasionDate: 'Your Special Day',
 
-  // 2. Cohesive Storybook Cartoon Illustrations
+  // 2. Cohesive Storybook Cartoon Illustrations (base-path aware for GitHub Pages)
   illustrations: {
-    welcomeCatBear: '/src/assets/images/welcome_cat_bear_1796372099163.jpg',
-    lockLoveCharm: '/src/assets/images/lock_love_charm_1796372107531.jpg',
-    birthdayCake: '/src/assets/images/birthday_cake_cute_1796372100643.jpg',
-    coupleRomantic: '/src/assets/images/couple_romantic_1796372100583.jpg',
-    tulipsBouquet: '/src/assets/images/tulips_bouquet_1796372102368.jpg',
-    virtualHug: '/src/assets/images/virtual_hug_scene_1796372102871.jpg',
+    welcomeCatBear: assetUrl('src/assets/images/welcome_cat_bear_1796372099163.jpg'),
+    lockLoveCharm: assetUrl('src/assets/images/lock_love_charm_1796372107531.jpg'),
+    birthdayCake: assetUrl('src/assets/images/birthday_cake_cute_1796372100643.jpg'),
+    coupleRomantic: assetUrl('src/assets/images/couple_romantic_1796372100583.jpg'),
+    tulipsBouquet: assetUrl('src/assets/images/tulips_bouquet_1796372102368.jpg'),
+    virtualHug: assetUrl('src/assets/images/virtual_hug_scene_1796372102871.jpg'),
   },
 
   // 3. Welcome Screen
@@ -86,17 +94,20 @@ export const giftConfig = {
       'Pretty please? There are three wrapped gifts waiting inside.',
       'Teddy bear refuses to put down this heart until you press Yes!',
       'Not even a tiny peek at the tulips and love letter?',
-      'Okay, I moved the No button over here so your mouse can find Yes more easily.',
+      'Okay, I nudged the No button aside so you can tap Yes more easily.',
     ],
   },
 
-  // 4. Secret Code Lock Screen (never include the real passcode here!)
+  // 4. Secret Code Lock Screen (never include the plaintext passcode here!)
   lock: {
     heading: 'Our Little Secret Lock',
     message:
       'Only someone with our special number can open this birthday keepsake. Tap the little heart keypad below to unlock your surprise.',
     clue: 'Hint: Think of the sweetest romantic day on the calendar (DDMM).',
     unlockButtonLabel: 'Unlock Surprise',
+    // Static-hosting (GitHub Pages) SHA-256 fallback digest + digit count
+    staticPasscodeLength: 4,
+    staticPasscodeSha256: '5626696e19ac4b81318bf2bdc4af05efb210da38a29f0cc395eeda1c37d11ede',
     errorMessages: [
       'Oops, that is not our secret code yet — try again, sweetheart!',
       'Close, little kitten says the heart padlock is still shy. One more try!',
@@ -121,7 +132,7 @@ export const giftConfig = {
     kicker: 'Chapter 2 · Three Wrapped Surprises',
     heading: 'Pick a Gift Box to Unwrap',
     subtitle:
-      'Each ribbon hides something completely different. Click every box to pop open the lid and reveal your surprise.',
+      'Each ribbon hides something completely different. Tap every box to pop open the lid and reveal your surprise.',
     boxes: [
       {
         id: 'box-1',
@@ -145,14 +156,15 @@ export const giftConfig = {
         boxNumber: 2,
         label: 'Vanilla Polka-Dot Box',
         ribbonStyle: 'vanilla-dots',
-        teaser: 'A keepsake frame prepared for one of your favorite transparent PNG artworks or cutouts.',
+        teaser: 'A keepsake frame prepared for one of your favorite transparent PNG artworks.',
         revealTitle: 'Our Keepsake Portrait Frame',
         revealSubtitle: 'Ready for your personal transparent PNG',
         revealType: 'keepsake-photo',
         message:
-          'This little frame is reserved for a cherished moment. You can replace `/assets/images/gifts/gift-keepsake.png` anytime or preview your own transparent PNG directly right here.',
+          'This little frame is reserved for a cherished moment. Replace public/assets/images/gifts/gift-keepsake.png anytime or preview your own transparent PNG right here.',
         keepsakePhoto: {
-          src: '/assets/images/gifts/gift-keepsake.png',
+          src: assetUrl('assets/images/gifts/gift-keepsake.png'),
+          displayPath: 'assets/images/gifts/gift-keepsake.png',
           caption: 'Reserved for a treasured keepsake portrait',
           placeholderHint: 'Replace public/assets/images/gifts/gift-keepsake.png with your transparent PNG',
         },
@@ -180,71 +192,77 @@ export const giftConfig = {
     ] as GiftBoxItem[],
   },
 
-  // 7. Personal Photo Gallery (Transparent PNG Placeholders — easy to replace in public/assets/images/gallery/)
+  // 7. Personal Photo Gallery (Transparent PNG Placeholders — base-path aware for GitHub Pages)
   gallery: {
     kicker: 'Chapter 3 · Polaroid Keepsakes',
     heading: 'Our Personal Photo Gallery',
     subtitle:
-      'Six Polaroid frames prepared for your transparent PNG photos. Every frame preserves full PNG transparency with object-fit: contain — drop your PNGs into public/assets/images/gallery/ or preview one directly on any frame.',
+      'Six Polaroid frames prepared for your transparent PNG photos. Every frame preserves full PNG transparency with object-fit: contain.',
     photos: [
       {
         id: 'photo-01',
         slotNumber: '01',
-        src: '/assets/images/gallery/photo-01.png',
+        src: assetUrl('assets/images/gallery/photo-01.png'),
+        displayPath: 'assets/images/gallery/photo-01.png',
         title: 'Memory Frame 01',
         caption: 'Add photo-01.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: -2.2,
+        tiltDeg: -1.6,
         isPlaceholder: true,
       },
       {
         id: 'photo-02',
         slotNumber: '02',
-        src: '/assets/images/gallery/photo-02.png',
+        src: assetUrl('assets/images/gallery/photo-02.png'),
+        displayPath: 'assets/images/gallery/photo-02.png',
         title: 'Memory Frame 02',
         caption: 'Add photo-02.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: 1.8,
+        tiltDeg: 1.4,
         isPlaceholder: true,
       },
       {
         id: 'photo-03',
         slotNumber: '03',
-        src: '/assets/images/gallery/photo-03.png',
+        src: assetUrl('assets/images/gallery/photo-03.png'),
+        displayPath: 'assets/images/gallery/photo-03.png',
         title: 'Memory Frame 03',
         caption: 'Add photo-03.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: -1.4,
+        tiltDeg: -1.1,
         isPlaceholder: true,
       },
       {
         id: 'photo-04',
         slotNumber: '04',
-        src: '/assets/images/gallery/photo-04.png',
+        src: assetUrl('assets/images/gallery/photo-04.png'),
+        displayPath: 'assets/images/gallery/photo-04.png',
         title: 'Memory Frame 04',
         caption: 'Add photo-04.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: 2.1,
+        tiltDeg: 1.5,
         isPlaceholder: true,
       },
       {
         id: 'photo-05',
         slotNumber: '05',
-        src: '/assets/images/gallery/photo-05.png',
+        src: assetUrl('assets/images/gallery/photo-05.png'),
+        displayPath: 'assets/images/gallery/photo-05.png',
         title: 'Memory Frame 05',
         caption: 'Add photo-05.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: -1.9,
+        tiltDeg: -1.3,
         isPlaceholder: true,
       },
       {
         id: 'photo-06',
         slotNumber: '06',
-        src: '/assets/images/gallery/photo-06.png',
+        src: assetUrl('assets/images/gallery/photo-06.png'),
+        displayPath: 'assets/images/gallery/photo-06.png',
         title: 'Memory Frame 06',
         caption: 'Add photo-06.png here',
         dateLabel: 'Transparent PNG Slot',
-        tiltDeg: 1.5,
+        tiltDeg: 1.2,
         isPlaceholder: true,
       },
     ] as GalleryPhotoItem[],
@@ -259,15 +277,15 @@ export const giftConfig = {
       'Pink tulips symbolize tender affection, caring wishes, and quiet happiness — everything I wish for you today and always.',
       'Creamy white tulips stand for pure warmth and heartfelt devotion. Every bloom in this bouquet was picked with you in mind.',
     ],
-    gardenHint: 'Tap "Plant a Tulip" below to grow extra pink and white blooms along your birthday garden.',
+    gardenHint: 'Tap "Plant Another Tulip" to grow extra pink and white blooms along your garden.',
   },
 
-  // 9. Music Player & Playlist (Configurable local audio files in public/assets/audio/)
+  // 9. Music Player & Playlist (Configurable local audio files — base-path aware for GitHub Pages)
   music: {
     kicker: 'Chapter 5 · Birthday Soundtrack',
     heading: 'Our Little Music Box',
     subtitle:
-      'Press play to listen to soft birthday melodies, or drop your own local audio files into public/assets/audio/ and update src/config/giftConfig.ts.',
+      'Press play to listen to soft birthday melodies, or drop your own local audio files into public/assets/audio/.',
     tracks: [
       {
         id: 'track-1',
@@ -275,7 +293,8 @@ export const giftConfig = {
         artist: 'Birthday Music Box',
         durationHint: '0:26',
         moodNote: 'A gentle 3/4 pastel waltz to open your celebration',
-        audioSrc: '/assets/audio/rosewater-waltz.wav',
+        audioSrc: assetUrl('assets/audio/rosewater-waltz.wav'),
+        displayPath: 'assets/audio/rosewater-waltz.wav',
       },
       {
         id: 'track-2',
@@ -283,7 +302,8 @@ export const giftConfig = {
         artist: 'Birthday Music Box',
         durationHint: '0:38',
         moodNote: 'Warm celesta chimes for quiet evening wishes',
-        audioSrc: '/assets/audio/candlelight-wish.wav',
+        audioSrc: assetUrl('assets/audio/candlelight-wish.wav'),
+        displayPath: 'assets/audio/candlelight-wish.wav',
       },
       {
         id: 'track-3',
@@ -291,7 +311,8 @@ export const giftConfig = {
         artist: 'Birthday Music Box',
         durationHint: '0:35',
         moodNote: 'Soft spring chimes inspired by pink and white tulips',
-        audioSrc: '/assets/audio/tulip-morning.wav',
+        audioSrc: assetUrl('assets/audio/tulip-morning.wav'),
+        displayPath: 'assets/audio/tulip-morning.wav',
       },
       {
         id: 'track-4',
@@ -299,7 +320,8 @@ export const giftConfig = {
         artist: 'Add your local MP3 in public/assets/audio/',
         durationHint: '--:--',
         moodNote: 'Place your custom audio file at public/assets/audio/our-special-song.mp3',
-        audioSrc: '/assets/audio/our-special-song.mp3',
+        audioSrc: assetUrl('assets/audio/our-special-song.mp3'),
+        displayPath: 'assets/audio/our-special-song.mp3',
       },
     ] as PlaylistTrack[],
   },
@@ -308,7 +330,7 @@ export const giftConfig = {
   letter: {
     kicker: 'Chapter 6 · Sealed With Love',
     heading: 'A Letter Waiting Inside',
-    subtitle: 'Click the wax heart seal on the envelope to open your personal birthday letter.',
+    subtitle: 'Tap the wax heart seal on the envelope to open your personal birthday letter.',
     envelopeLabel: 'For You, On Your Birthday',
     salutation: 'Dearest Sweetheart,',
     paragraphs: [
