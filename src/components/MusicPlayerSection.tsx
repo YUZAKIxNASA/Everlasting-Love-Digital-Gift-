@@ -400,11 +400,6 @@ export const MusicPlayerSection: React.FC<MusicPlayerSectionProps> = ({ onBack, 
               );
             })}
           </ul>
-
-          <p className="mt-3 border-t border-[#F8DCE7] pt-3 text-[11px] leading-relaxed text-[#9E6E80]">
-            Local audio files load from <span className="font-time">public/assets/audio/</span>.
-            Audio plays only on tap.
-          </p>
         </div>
       </div>
 

@@ -280,12 +280,11 @@ export const giftConfig = {
     gardenHint: 'Tap "Plant Another Tulip" to grow extra pink and white blooms along your garden.',
   },
 
-  // 9. Music Player & Playlist (Configurable local audio files — base-path aware for GitHub Pages)
+  // 9. Music Player & Playlist (base-path aware for GitHub Pages)
   music: {
     kicker: 'Chapter 5 · Birthday Soundtrack',
     heading: 'Our Little Music Box',
-    subtitle:
-      'Press play to listen to soft birthday melodies, or drop your own local audio files into public/assets/audio/.',
+    subtitle: 'Press play to listen to soft birthday melodies crafted for your special day.',
     tracks: [
       {
         id: 'track-1',
@@ -313,15 +312,6 @@ export const giftConfig = {
         moodNote: 'Soft spring chimes inspired by pink and white tulips',
         audioSrc: assetUrl('assets/audio/tulip-morning.wav'),
         displayPath: 'assets/audio/tulip-morning.wav',
-      },
-      {
-        id: 'track-4',
-        title: 'Your Personal Song Slot',
-        artist: 'Add your local MP3 in public/assets/audio/',
-        durationHint: '--:--',
-        moodNote: 'Place your custom audio file at public/assets/audio/our-special-song.mp3',
-        audioSrc: assetUrl('assets/audio/our-special-song.mp3'),
-        displayPath: 'assets/audio/our-special-song.mp3',
       },
     ] as PlaylistTrack[],
   },
